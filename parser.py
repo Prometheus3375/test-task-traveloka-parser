@@ -94,19 +94,6 @@ def process_url(url: str, /) -> dict[str, Any]:
     """
     Requests the given URL and returns the resulting JSON as Python dict.
     """
-    urldata = urlsplit(url)
-    if not (
-            urldata.netloc.endswith('traveloka.com')
-            and urldata.path.endswith('/hotel/detail')
-            and urldata.query.startswith('spec=')
-            and len(urldata.query) > 5
-    ):
-        raise ValueError(
-            f'the given URL must be in format '
-            f'"https://*.traveloka.com/*/hotel/detail?spec=*", '
-            f'got {url!r}'
-            )
-
     data = get_room_data(url)
     rates = list(parse_response(data))
     return dict(url=url, rates=rates)

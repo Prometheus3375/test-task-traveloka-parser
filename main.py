@@ -1,3 +1,32 @@
+def verify_url(url: str, /) -> None:
+    """
+    Verifies the given URL to be a correct one.
+    """
+    from urllib.parse import urlsplit
+
+    urldata = urlsplit(url)
+    if not (
+            urldata.netloc.endswith('traveloka.com')
+            and urldata.path.endswith('/hotel/detail')
+            and urldata.query.startswith('spec=')
+            and len(urldata.query) > 5
+    ):
+        raise ValueError(
+            f'the given URL must be in format '
+            f'"https://*.traveloka.com/*/hotel/detail?spec=*", '
+            f'got {url!r}'
+            )
+
+    params = urldata.query.split('&')
+    spec = params[0]
+    values = spec[5:].split('.')
+    if len(values) != 7:
+        raise ValueError(
+            'incorrect spec format, it must be '
+            'date_start.date_end.number_of_nights.number_of_rooms.*.hotel_id.*.number_of_adults'
+            )
+
+
 def main() -> None:
     from argparse import ArgumentParser
 
@@ -27,6 +56,7 @@ def main() -> None:
         )
 
     args = parser.parse_args()
+    verify_url(args.url)
 
     import json
     from parser import process_url
