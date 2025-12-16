@@ -14,8 +14,12 @@ A small script to get hotel room prices from [Traveloka](https://www.traveloka.c
 
 # Usage
 
-Run `python -m main URL` to get a JSON with prices for available rooms if any.
-It is required that URL is in the next format:
+Run `python -m main URL` to get a JSON with prices for available rooms
+present in the given URL if any.
+The script opens a browser for you to solve a captcha.
+Once you solve it, the script closes the browser and delivers the result.
+
+It is required for input URLs to be in the next format:
 ```
 https://*.traveloka.com/*/hotel/detail?spec=date_start.date_end.number_of_nights.number_of_rooms.*.hotel_id.*.number_of_adults*
 ```
