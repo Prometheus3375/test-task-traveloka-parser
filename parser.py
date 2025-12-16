@@ -58,7 +58,7 @@ def parse_response(data: dict[str, Any], /) -> Iterator[dict[str, Any]]:
         name = entry['name']
         for rate_index, room_rate in enumerate(entry['hotelRoomInventoryList'], 1):
             rate_name = room_rate['inventoryName']
-            max_occupancy = str(room_rate['maxOccupancy'])
+            max_occupancy = int(room_rate['maxOccupancy'])
             is_breakfast_included = room_rate['isBreakfastIncluded']
             is_refundable = room_rate['isRefundable']
 
